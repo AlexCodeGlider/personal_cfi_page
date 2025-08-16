@@ -6,3 +6,15 @@
     height: 100%;
   }
 }
+
+/* Custom animations */
+@layer utilities {
+  @keyframes hero-pan {
+    0%, 100% { object-position: 50% 50%; }
+    50% { object-position: 52% 48%; }
+  }
+  .animate-hero-pan { animation: hero-pan 18s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-hero-pan { animation: none; }
+  }
+}

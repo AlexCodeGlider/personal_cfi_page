@@ -155,12 +155,19 @@ function Hero() {
             <p className="mt-4 text-sm text-slate-600">Based in {PROFILE.location}</p>
           </div>
           <div className="relative">
-            <div className="aspect-video rounded-2xl border border-sky-100 bg-white shadow-sm flex items-center justify-center">
-              <div className="text-center p-8">
-                <div className="mx-auto h-16 w-16 rounded-full bg-sky-600/10 flex items-center justify-center">
-                  <span className="text-3xl">✈️</span>
-                </div>
-                <p className="mt-4 text-slate-700">Intro flight, pattern work, XC planning — we’ll build proficiency with purpose.</p>
+            <div className="group relative overflow-hidden rounded-2xl border border-sky-100 bg-slate-200/40 shadow-sm">
+              <img
+                src="/AlexN23DD.jpeg"
+                alt="Alex with N23DD"
+                loading="eager"
+                fetchpriority="high"
+                width="1200"
+                height="675"
+                className="h-full w-full object-cover object-center animate-hero-pan transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-sky-900/20 via-sky-700/10 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-4 backdrop-blur-sm bg-white/60">
+                <p className="text-sm font-medium text-slate-800">Intro flights, pattern work & cross-country planning — building proficiency with purpose.</p>
               </div>
             </div>
           </div>
