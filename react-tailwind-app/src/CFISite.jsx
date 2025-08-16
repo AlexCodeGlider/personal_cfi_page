@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 
+if (import.meta.hot) { console.log('[CFISite HMR active]', new Date().toLocaleTimeString()); }
+
 // --- Color Palette ---
 // Primary: sky-600, sky-700
 // Accent: amber-500, amber-600
@@ -20,17 +22,17 @@ const load = (k, d) => {
 
 // ---- Data (edit me) ----
 const PROFILE = {
-  name: "Alejandro Leda",
+  name: "Alex Leda",
   tagline: "Certified Flight Instructor – Private, Instrument & Commercial",
-  location: "Los Angeles, CA (VNY, SMO, LAX area)",
+  location: "Los Angeles, CA (VNY, WHP, LAX area)",
   phone: "+1 (555) 555‑0123",
   email: "fly@yourdomain.com",
   heroCTA: "Book an Intro Flight",
   about:
     "I help aspiring pilots build safe habits from day one. My lessons blend scenario‑based training, data‑driven debriefs, and clear milestones so you see progress every flight.",
   ratings: [
-    "First‑Class Medical",
-    "CFI/CFII (Airplane) — add/adjust as needed",
+    "CFI (Airplane)",
+    "Advanced Ground Instructor",
     "Commercial Pilot – Instrument Rated",
   ],
 };
@@ -111,8 +113,8 @@ function Nav() {
     <header className="sticky top-0 z-50 backdrop-blur bg-white/80 border-b border-sky-100">
       <Container className="flex h-16 items-center justify-between">
         <a href="#top" className="flex items-center gap-2 font-semibold text-slate-800">
-          <span className="inline-block h-2 w-2 rounded-full bg-sky-600" />
-          {PROFILE.name}
+          <img src="/logo.svg" alt="Logo" className="h-8 w-8" />
+          <span>{PROFILE.name}</span>
         </a>
         <nav className="hidden md:flex items-center gap-6 text-sm text-slate-700">
           {links.map((l) => (
