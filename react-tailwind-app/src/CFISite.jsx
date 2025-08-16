@@ -290,7 +290,7 @@ function Testimonials() {
   const quotes = [
     {
       name: "R. M.",
-      text: "Alejandro keeps every lesson focused and fun. I soloed sooner than I expected and felt truly ready.",
+      text: "Alex keeps every lesson focused and fun. I soloed sooner than I expected and felt truly ready.",
     },
     {
       name: "S. T.",
