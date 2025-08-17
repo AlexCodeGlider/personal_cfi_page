@@ -100,7 +100,7 @@ function CTAButtons() {
   );
 }
 
-function Nav() {
+function Nav({ theme, toggleTheme }) {
   const links = [
     { href: "#top", label: "Home" },
     { href: "#first-steps", label: "First Steps" },
@@ -116,19 +116,24 @@ function Nav() {
           <img src="/logo.svg" alt="Logo" className="h-8 w-8" />
           <span>{PROFILE.name}</span>
         </a>
-        <nav className="hidden md:flex items-center gap-6 text-sm text-slate-700">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} className="hover:text-sky-700">
-              {l.label}
-            </a>
-          ))}
-        </nav>
-        <a
-          href="#contact"
-          className="rounded-lg bg-sky-600 px-3 py-2 text-sm font-medium text-white hover:bg-sky-700"
-        >
-          Book
-        </a>
+        <div className="flex items-center gap-4">
+          <nav className="hidden md:flex items-center gap-6 text-sm text-slate-700">
+            {links.map((l) => (
+              <a key={l.href} href={l.href} className="hover:text-sky-700">
+                {l.label}
+              </a>
+            ))}
+          </nav>
+          <button onClick={toggleTheme} className="rounded-lg border border-sky-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-sky-50">
+            {theme === 'classic' ? 'Vibrant' : theme === 'vibrant' ? 'Dark' : 'Classic'} Theme
+          </button>
+          <a
+            href="#contact"
+            className="rounded-lg bg-sky-600 px-3 py-2 text-sm font-medium text-white hover:bg-sky-700"
+          >
+            Book
+          </a>
+        </div>
       </Container>
     </header>
   );
@@ -157,8 +162,8 @@ function Hero() {
           <div className="relative">
             <div className="group relative overflow-hidden rounded-2xl border border-sky-100 bg-slate-200/40 shadow-sm">
               <img
-                src="/AlexN23DD.jpeg"
-                alt="Alex with N23DD"
+                src="/hero-aircraft.png"
+                alt="A Piper soaring through the sky"
                 loading="eager"
                 fetchpriority="high"
                 width="1200"
@@ -427,13 +432,20 @@ function Footer() {
 }
 
 export default function CFISite() {
+  const [theme, setTheme] = useState(() => load('siteTheme', 'classic'));
+  const toggleTheme = () => setTheme(t => {
+    const order = ['classic', 'vibrant', 'dark'];
+    const next = order[(order.indexOf(t) + 1) % order.length];
+    save('siteTheme', next);
+    return next;
+  });
   useEffect(() => {
     document.title = `${PROFILE.name} | CFI`;
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-slate-800">
-      <Nav />
+  <div className={`min-h-screen text-slate-800 ${theme === 'vibrant' ? 'theme-vibrant' : ''} ${theme === 'dark' ? 'theme-dark' : ''}`}>
+      <Nav theme={theme} toggleTheme={toggleTheme} />
       <Hero />
       <FirstSteps />
       <Programs />
